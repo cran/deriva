@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting Started with deriva</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting Started with deriva</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(deriva)</span></code></pre></div>
+<div id="what-is-concept-drift" class="section level2">
+<h2>What is concept drift?</h2>
+<p>A machine learning model trained on historical data operates under
+the implicit assumption that the data-generating process remains stable
+over time. When this assumption breaks down — because user behaviour
+shifts, sensor calibration drifts, or the world simply changes — the
+model’s predictions degrade without any obvious error being raised. This
+phenomenon is called <strong>concept drift</strong>.</p>
+<p>Monitoring for drift requires a <em>drift detector</em>: an algorithm
+that reads a stream of per-observation signals (typically prediction
+errors) and raises a flag when the signal’s distribution has changed
+significantly. The <code>deriva</code> package provides a tidy interface
+to a catalogue of 22 such detectors, designed to compose naturally with
+the tidymodels ecosystem.</p>
+</div>
+<div id="quick-start" class="section level2">
+<h2>Quick start</h2>
+<p>The one-shot shortcut <code>detect_drift()</code> runs a detector
+over an existing column and returns the data annotated with
+<code>.warning</code> and <code>.drift</code> flags.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Simulate a stream: 500 stable observations, then 500 with higher error rate</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>stream <span class="ot">&lt;-</span> <span class="fu">sim_drift_stream</span>(<span class="at">n_pre =</span> <span class="dv">500</span>, <span class="at">n_post =</span> <span class="dv">500</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>                           <span class="at">p_pre =</span> <span class="fl">0.05</span>, <span class="at">p_post =</span> <span class="fl">0.30</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>                           <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">detect_drift</span>(stream, <span class="at">.col =</span> error, <span class="at">method =</span> <span class="st">&quot;ddm&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co"># Where was drift flagged?</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">subset</span>(result, .drift)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 5</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;       t error drift_true .warning .drift</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;lgl&gt;      &lt;lgl&gt;    &lt;lgl&gt; </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 1    49     1 FALSE      FALSE    TRUE  </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 2   388     1 FALSE      FALSE    TRUE  </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 3   512     1 TRUE       FALSE    TRUE</span></span></code></pre></div>
+<p>The detector correctly identifies the distributional change after the
+known drift point (observation 500).</p>
+</div>
+<div id="the-deriva-interface" class="section level2">
+<h2>The deriva interface</h2>
+<p><code>deriva</code> follows the same three-verb pattern as
+tidymodels: <strong>specify → fit → advance</strong>.</p>
+<div id="specify-a-detector" class="section level3">
+<h3>1. Specify a detector</h3>
+<p><code>drift_detector()</code> creates an inert specification — no
+computation happens here.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">drift_detector</span>(<span class="st">&quot;ddm&quot;</span>, <span class="at">min_instances =</span> <span class="dv">30</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>spec</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; Drift Detector Specification (ddm)</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;   min_instances: 30</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   warning_level: 2</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   out_control_level: 3</span></span></code></pre></div>
+<p>Pass method hyperparameters as named arguments. Unknown parameters
+raise an informative error.</p>
+</div>
+<div id="fit-on-a-baseline" class="section level3">
+<h3>2. Fit on a baseline</h3>
+<p><code>fit()</code> runs the detector over the <strong>baseline
+period</strong> — the stable window against which future observations
+are compared.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">sim_drift_stream</span>(<span class="at">n_pre =</span> <span class="dv">300</span>, <span class="at">n_post =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>fitted <span class="ot">&lt;-</span> <span class="fu">fit</span>(spec, baseline, <span class="at">signal =</span> error)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>fitted</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Fitted Drift Detector (ddm)</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;   observations: 300 (300 baseline)</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;   warnings: 18 | drifts: 3</span></span></code></pre></div>
+<p>The fitted object is <strong>immutable</strong>: it stores the
+internal engine state after processing the baseline, ready to receive
+new data.</p>
+</div>
+<div id="advance-over-new-batches" class="section level3">
+<h3>3. Advance over new batches</h3>
+<p><code>advance()</code> feeds a new batch to the detector and returns
+a <strong>new</strong> fitted object with the state updated and the
+annotated batch appended to the history. The original object is not
+modified.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>batch1 <span class="ot">&lt;-</span> <span class="fu">sim_drift_stream</span>(<span class="at">n_pre =</span> <span class="dv">200</span>, <span class="at">n_post =</span> <span class="dv">0</span>,   <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>batch2 <span class="ot">&lt;-</span> <span class="fu">sim_drift_stream</span>(<span class="at">n_pre =</span> <span class="dv">0</span>,   <span class="at">n_post =</span> <span class="dv">300</span>, <span class="at">p_post =</span> <span class="fl">0.35</span>, <span class="at">seed =</span> <span class="dv">3</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>fitted2 <span class="ot">&lt;-</span> <span class="fu">advance</span>(fitted,  batch1)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>fitted3 <span class="ot">&lt;-</span> <span class="fu">advance</span>(fitted2, batch2)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>fitted3</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Fitted Drift Detector (ddm)</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;   observations: 800 (300 baseline)</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt;   warnings: 274 | drifts: 4</span></span></code></pre></div>
+<p>Batches can be any size — including a single observation for true
+streaming use.</p>
+</div>
+<div id="inspect-results" class="section level3">
+<h3>4. Inspect results</h3>
+<p><strong><code>augment()</code></strong> returns the full annotated
+history as a tibble.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>history <span class="ot">&lt;-</span> <span class="fu">augment</span>(fitted3)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">tail</span>(history[, <span class="fu">c</span>(<span class="st">&quot;t&quot;</span>, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;.phase&quot;</span>, <span class="st">&quot;.warning&quot;</span>, <span class="st">&quot;.drift&quot;</span>)], <span class="dv">10</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 5</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;        t error .phase .warning .drift</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;    &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;lgl&gt;    &lt;lgl&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;  1   291     1 stream FALSE    FALSE </span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;  2   292     0 stream FALSE    FALSE </span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;  3   293     0 stream FALSE    FALSE </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;  4   294     0 stream FALSE    FALSE </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;  5   295     0 stream FALSE    FALSE </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;  6   296     0 stream FALSE    FALSE </span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;  7   297     1 stream FALSE    FALSE </span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;  8   298     1 stream FALSE    FALSE </span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;  9   299     1 stream FALSE    FALSE </span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; 10   300     0 stream FALSE    FALSE</span></span></code></pre></div>
+<p><strong><code>tidy()</code></strong> extracts the detected drift
+points.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">tidy</span>(fitted3)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;   index phase   </span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;   </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 1   111 baseline</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 2   219 baseline</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 3   293 baseline</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 4   530 stream</span></span></code></pre></div>
+<p><strong><code>glance()</code></strong> gives a one-row summary.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">glance</span>(fitted3)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt;   method n_obs n_warning n_drift first_drift</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;int&gt;     &lt;int&gt;   &lt;int&gt;       &lt;int&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; 1 ddm      800       274       4         111</span></span></code></pre></div>
+<p><strong><code>autoplot()</code></strong> plots the running mean of
+the signal with warning (orange) and drift (red) markers, and a dotted
+line separating baseline from stream.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">autoplot</span>(fitted3)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+</div>
+<div id="bridging-from-tidymodels" class="section level2">
+<h2>Bridging from tidymodels</h2>
+<p>In a real workflow, the signal column comes from model predictions,
+not a simulation. <code>add_prediction_error()</code> converts the
+output of tidymodels’ <code>augment()</code> (which contains truth and
+estimate columns) into a <code>.error</code> column that drift detectors
+can consume.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Simulate tidymodels augment() output for a classifier</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>predictions <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">time     =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">truth    =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;yes&quot;</span>)),</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">.pred_class =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;yes&quot;</span>,<span class="st">&quot;no&quot;</span> ,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;no&quot;</span> ,<span class="st">&quot;no&quot;</span>,<span class="st">&quot;yes&quot;</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="fu">add_prediction_error</span>(predictions, <span class="at">truth =</span> truth)</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 4</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;    time truth .pred_class .error</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;fct&gt; &lt;fct&gt;        &lt;int&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; 1     1 yes   yes              0</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; 2     2 no    no               0</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; 3     3 yes   yes              0</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; 4     4 yes   no               1</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; 5     5 no    no               0</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; 6     6 yes   no               1</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt; 7     7 no    no               0</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; 8     8 yes   yes              0</span></span></code></pre></div>
+<p>For regression problems, <code>.error</code> is the absolute
+prediction error; for classification it is a 0/1 mismatch indicator.</p>
+</div>
+<div id="distribution-based-detectors" class="section level2">
+<h2>Distribution-based detectors</h2>
+<p>Some detectors monitor the distribution of a numeric stream directly,
+without requiring labelled errors. These
+<code>signal_type = &quot;distribution&quot;</code> methods (such as
+<code>&quot;kswin&quot;</code> and <code>&quot;adwin&quot;</code>) expect a continuous input
+column.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>cont_stream <span class="ot">&lt;-</span> <span class="fu">sim_dist_stream</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="at">n_pre =</span> <span class="dv">500</span>, <span class="at">n_post =</span> <span class="dv">500</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">mean_pre =</span> <span class="dv">0</span>, <span class="at">mean_post =</span> <span class="dv">2</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">99</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>)</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">detect_drift</span>(cont_stream, <span class="at">.col =</span> value, <span class="at">method =</span> <span class="st">&quot;kswin&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="fu">subset</span>(.drift) <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt;       t   value drift_true .warning .drift</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt;   &lt;dbl&gt; &lt;lgl&gt;      &lt;lgl&gt;    &lt;lgl&gt; </span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; 1   222  2.03   FALSE      NA       TRUE  </span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; 2   374 -1.54   FALSE      NA       TRUE  </span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt; 3   491  0.0701 FALSE      NA       TRUE  </span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt; 4   561  2.40   TRUE       NA       TRUE  </span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt; 5   796  2.31   TRUE       NA       TRUE  </span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt; 6   980  3.20   TRUE       NA       TRUE</span></span></code></pre></div>
+</div>
+<div id="available-methods" class="section level2">
+<h2>Available methods</h2>
+<p><code>deriva</code> ships with 22 drift detectors across two signal
+types.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Signal type</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&quot;error&quot;</code> (0/1 or continuous error)</td>
+<td><code>ddm</code>, <code>eddm</code>, <code>hddm_a</code>,
+<code>hddm_w</code>, <code>ewma</code>, <code>rddm</code>,
+<code>stepd</code>, <code>fhddm</code>, <code>fhddms</code>,
+<code>mddm_a</code>, <code>mddm_e</code>, <code>mddm_g</code>,
+<code>wstd</code>, <code>ftdd</code>, <code>fpdd</code>,
+<code>fsdd</code></td>
+</tr>
+<tr class="even">
+<td><code>&quot;distribution&quot;</code> (numeric stream)</td>
+<td><code>kswin</code>, <code>adwin</code>, <code>page_hinkley</code>,
+<code>cusum</code>, <code>seed</code>, <code>seqdrift2</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>drift_detector(&quot;&lt;method&gt;&quot;)</code> to inspect default
+hyperparameters for any method.</p>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<p>The core <code>deriva</code> workflow is:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">drift_detector</span>(<span class="st">&quot;ddm&quot;</span>) <span class="sc">|&gt;</span>          <span class="co"># specify</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">fit</span>(baseline, <span class="at">signal =</span> error) <span class="sc">|&gt;</span> <span class="co"># learn reference level</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">advance</span>(new_batch)               <span class="co"># update state, persist flags</span></span></code></pre></div>
+<p>Supplementary verbs — <code>augment()</code>, <code>tidy()</code>,
+<code>glance()</code>, <code>autoplot()</code> — follow the tidymodels
+convention and make it straightforward to inspect, summarise, and plot
+detection results at any point in the stream.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
