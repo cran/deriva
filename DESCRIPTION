@@ -1,6 +1,6 @@
 Package: deriva
 Title: Tidy Drift Detection for Monitored Machine Learning Models
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("João Paulo Assis", "Bonifácio", , "jpab.27@hotmail.com",
            role = c("aut", "cre"),
@@ -31,16 +31,19 @@ Description: Detects concept drift and data drift in streams produced by
     and the Page-Hinkley test of Page (1954)
     <doi:10.1093/biomet/41.1-2.100>.
 License: MIT + file LICENSE
-URL: https://github.com/bonijoao/deriva
+URL: https://github.com/bonijoao/deriva,
+        https://bonijoao.github.io/deriva/
 BugReports: https://github.com/bonijoao/deriva/issues
 Encoding: UTF-8
+LazyData: true
 RoxygenNote: 7.3.3
-Imports: cli, generics, rlang, stats, tibble, vctrs
+Depends: R (>= 4.1)
+Imports: cli, generics, rlang, stats, tibble, utils, vctrs, withr
 Suggests: ggplot2, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-07-23 14:15:47 UTC; jpab2
+Packaged: 2026-09-20 17:30:43 UTC; jpab2
 Author: João Paulo Assis Bonifácio [aut, cre] (ORCID:
     <https://orcid.org/0009-0009-2335-8391>),
   Geraldo Magela da Cruz Pereira [aut] (ORCID:
@@ -49,4 +52,4 @@ Author: João Paulo Assis Bonifácio [aut, cre] (ORCID:
     <https://orcid.org/0009-0001-1695-279X>)
 Maintainer: João Paulo Assis Bonifácio <jpab.27@hotmail.com>
 Repository: CRAN
-Date/Publication: 2026-08-03 17:40:07 UTC
+Date/Publication: 2026-09-20 17:50:02 UTC

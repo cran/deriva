@@ -8,13 +8,11 @@ old_options <- options(width = 70)
 ## ----load-----------------------------------------------------------
 library(deriva)
 
-## ----quickstart-----------------------------------------------------
-# Simulate a stream: 500 stable observations, then 500 with higher error rate
-stream <- sim_drift_stream(n_pre = 500, n_post = 500,
-                           p_pre = 0.05, p_post = 0.30,
-                           seed = 42)
+## ----data-----------------------------------------------------------
+head(credit_monitoring)
 
-result <- detect_drift(stream, .col = error, method = "ddm")
+## ----quickstart-----------------------------------------------------
+result <- detect_drift(credit_monitoring, .col = error, method = "ddm")
 
 # Where was drift flagged?
 subset(result, .drift)
@@ -24,14 +22,14 @@ spec <- drift_detector("ddm", min_instances = 30)
 spec
 
 ## ----fit------------------------------------------------------------
-baseline <- sim_drift_stream(n_pre = 300, n_post = 0, seed = 1)
+baseline <- credit_monitoring[credit_monitoring$t <= 500, ]
 
 fitted <- fit(spec, baseline, signal = error)
 fitted
 
 ## ----advance--------------------------------------------------------
-batch1 <- sim_drift_stream(n_pre = 200, n_post = 0,   seed = 2)
-batch2 <- sim_drift_stream(n_pre = 0,   n_post = 300, p_post = 0.35, seed = 3)
+batch1 <- credit_monitoring[credit_monitoring$t >= 501 & credit_monitoring$t <= 700, ]
+batch2 <- credit_monitoring[credit_monitoring$t >= 701, ]
 
 fitted2 <- advance(fitted,  batch1)
 fitted3 <- advance(fitted2, batch2)
@@ -60,17 +58,6 @@ predictions <- data.frame(
 )
 
 add_prediction_error(predictions, truth = truth)
-
-## ----kswin----------------------------------------------------------
-cont_stream <- sim_dist_stream(
-  n_pre = 500, n_post = 500,
-  mean_pre = 0, mean_post = 2,
-  seed = 99
-)
-
-detect_drift(cont_stream, .col = value, method = "kswin") |>
-  subset(.drift) |>
-  head()
 
 ## ----cleanup, include = FALSE-------------------------------------------------
 options(old_options)
